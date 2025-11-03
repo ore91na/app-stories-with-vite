@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#4a90e2" />
+    <link rel="shortcut icon" href="favicon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <title>App</title>
+    
+    <script type="module" crossorigin src="/assets/index-Bcjpzqwa.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-CklryluH.css">
+  <script id="vite-plugin-pwa:register-sw" src="/registerSW.js"></script></head>
+  <body>
+    <a class="sr-only" href="#main-content">Skip to content</a>
+    <header>
+      <div class="main-header container">
+        <a class="brand-name" href="#/">App</a>
+
+        <nav id="navigation-drawer" class="navigation-drawer" aria-label="Navigasi utama">
+          <ul id="nav-list" class="nav-list">
+            <li>
+              <a href="#/">
+                <i class="nav-ico" data-feather="home" aria-hidden="true"></i>
+                Beranda
+              </a>
+            </li>
+            <li>
+              <a href="#/about">
+                <i class="nav-ico" data-feather="info" aria-hidden="true"></i>
+                About
+              </a>
+            </li>
+            <li>
+              <a href="#/add">
+                <i class="nav-ico" data-feather="plus-circle" aria-hidden="true"></i>
+                Tambah
+              </a>
+            </li>
+            <li>
+              <a href="#/saved">
+                <i class="nav-ico" data-feather="bookmark" aria-hidden="true"></i>
+                Tersimpan
+              </a>
+            </li>
+            <li id="nav-auth-item">
+              <a href="#/login" id="nav-auth-link">
+                <i class="nav-ico" data-feather="log-in" aria-hidden="true"></i>
+                Login
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <button id="drawer-button" class="drawer-button" aria-controls="navigation-drawer" aria-expanded="false" aria-label="Buka navigasi">
+          <i data-feather="menu"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Backdrop for navigation drawer -->
+    <div id="nav-backdrop" class="backdrop" aria-hidden="true"></div>
+
+    <main id="main-content" class="main-content" style="view-transition-name: main-content" tabindex="-1"></main>
+
+    <footer>
+      <div class="footer container">
+        <p>&copy; 2025 App. All rights reserved.</p>
+      </div>
+    </footer>
+  </body>
+</html>
