@@ -12,6 +12,7 @@ export default class HomeView {
   render() {
     return `
       <section class="container page-grid">
+        <h1 class="sr-only">Beranda</h1>
         <section aria-labelledby="list-heading">
           <div class="page-card">
             <div class="filters" role="search">

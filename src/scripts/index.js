@@ -239,6 +239,27 @@ async function subscribePush() {
       applicationServerKey: urlBase64ToUint8Array(key),
     });
     try { localStorage.setItem('push_subscription', JSON.stringify(sub)); } catch (_) {}
+    // Minimal: jika sudah login, daftarkan subscription ke Story API
+    try {
+      const token = (typeof localStorage !== 'undefined' && localStorage.getItem('story_token')) || '';
+      if (token) {
+        const payload = (typeof sub.toJSON === 'function') ? sub.toJSON() : sub;
+        const resp = await fetch(`${CONFIG.BASE_URL}/notifications/subscribe`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify(payload),
+        });
+        if (!resp.ok) {
+          // Jangan ganggu flow lain: tampilkan pesan ringan jika gagal
+          let msg = '';
+          try { const j = await resp.json(); msg = j?.message || ''; } catch (_) {}
+          console.warn('Notif subscribe gagal:', msg || resp.statusText);
+        }
+      }
+    } catch (_) { /* no-op: tidak mengganggu alur utama */ }
     await alertSuccess('Push aktif', 'Langganan push berhasil dibuat.');
     return true;
   } catch (err) {

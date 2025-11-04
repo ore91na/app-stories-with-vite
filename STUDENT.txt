@@ -1,3 +1,2 @@
-URL hasil deployment : https://69001c7b84dcab8d757d4f99--effervescent-dango-18d57b.netlify.app/
-
+URL hasil deployment : https://app-stories-with-vite.netlify.app/
 
