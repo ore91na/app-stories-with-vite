@@ -243,7 +243,9 @@ async function subscribePush() {
     try {
       const token = (typeof localStorage !== 'undefined' && localStorage.getItem('story_token')) || '';
       if (token) {
-        const payload = (typeof sub.toJSON === 'function') ? sub.toJSON() : sub;
+        // Only send endpoint and keys, exclude expirationTime as per API requirements
+        const { endpoint, keys } = (typeof sub.toJSON === 'function') ? sub.toJSON() : sub;
+        const payload = { endpoint, keys };
         const resp = await fetch(`${CONFIG.BASE_URL}/notifications/subscribe`, {
           method: 'POST',
           headers: {
